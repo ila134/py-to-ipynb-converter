@@ -1,0 +1,37 @@
+import json
+
+# Указываем кодировку UTF-8
+with open('main.py', 'r', encoding='utf-8') as f:
+    code = f.read()
+
+# Создаем структуру Jupyter Notebook
+notebook = {
+    "cells": [
+        {
+            "cell_type": "code",
+            "execution_count": None,
+            "metadata": {},
+            "outputs": [],
+            "source": code.splitlines(keepends=True)  # Разбиваем на строки
+        }
+    ],
+    "metadata": {
+        "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3"
+        },
+        "language_info": {
+            "name": "python",
+            "version": "3.13.0"
+        }
+    },
+    "nbformat": 4,
+    "nbformat_minor": 4
+}
+
+# Сохраняем как .ipynb
+with open('your_script.ipynb', 'w', encoding='utf-8') as f:
+    json.dump(notebook, f, indent=2)
+
+print("Готово! Файл создан: your_script.ipynb")
